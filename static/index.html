@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DocuMind</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <span class="logo-icon">◆</span>
+        <span class="logo-text">DocuMind</span>
+      </div>
+      <p class="tagline">Document Intelligence, Simplified.</p>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav">
+      <button class="nav-btn active" data-view="query">Query</button>
+      <button class="nav-btn" data-view="upload">Upload</button>
+      <button class="nav-btn" data-view="documents">Documents</button>
+    </nav>
+
+    <!-- Query View -->
+    <section id="view-query" class="view active">
+      <div class="query-container">
+        <div class="input-group">
+          <textarea id="query-input" placeholder="Ask anything about your documents..." rows="1"></textarea>
+          <button id="query-submit" class="btn-primary">
+            <span class="btn-text">Send</span>
+            <span class="btn-loader hidden"></span>
+          </button>
+        </div>
+        <div class="mode-selector">
+          <button class="mode-btn active" data-mode="auto">Auto</button>
+          <button class="mode-btn" data-mode="question">Q&A</button>
+          <button class="mode-btn" data-mode="extract">Extract</button>
+          <button class="mode-btn" data-mode="analyze">Analyze</button>
+          <button class="mode-btn" data-mode="report">Report</button>
+        </div>
+      </div>
+
+      <div id="response-area" class="response-area hidden">
+        <div class="response-meta">
+          <span id="response-mode" class="meta-tag"></span>
+          <span id="response-agents" class="meta-agents"></span>
+          <span id="response-time" class="meta-time"></span>
+        </div>
+        <div id="response-content" class="response-content"></div>
+        <div id="response-sources" class="response-sources hidden">
+          <h4>Sources</h4>
+          <div id="sources-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Upload View -->
+    <section id="view-upload" class="view">
+      <div class="upload-zone" id="upload-zone">
+        <div class="upload-icon">↑</div>
+        <p class="upload-text">Drop files here or click to browse</p>
+        <p class="upload-hint">PDF, DOCX, TXT, Markdown</p>
+        <input type="file" id="file-input" accept=".pdf,.docx,.txt,.md" multiple hidden>
+      </div>
+      <div id="upload-results" class="upload-results"></div>
+    </section>
+
+    <!-- Documents View -->
+    <section id="view-documents" class="view">
+      <div id="documents-list" class="documents-list">
+        <div class="empty-state">
+          <p>No documents yet.</p>
+          <p class="hint">Upload documents to get started.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

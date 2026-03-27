@@ -3,8 +3,11 @@
 import logging
 from contextlib import asynccontextmanager
 
+from pathlib import Path
+
 from fastapi import FastAPI, Request
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 from rich.logging import RichHandler
 
 from src.api.routes_analyze import router as analyze_router
@@ -69,6 +72,16 @@ app.include_router(documents_router, prefix="/documents", tags=["Documents"])
 app.include_router(query_router, prefix="/query", tags=["Query"])
 app.include_router(analyze_router, prefix="/analyze", tags=["Analysis"])
 app.include_router(eval_router, prefix="/eval", tags=["Evaluation"])
+
+# Serve static files (frontend)
+STATIC_DIR = Path(__file__).resolve().parent.parent / "static"
+app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
+
+
+@app.get("/")
+async def serve_frontend() -> FileResponse:
+    """Serve the frontend UI."""
+    return FileResponse(str(STATIC_DIR / "index.html"))
 
 
 @app.get("/health")
